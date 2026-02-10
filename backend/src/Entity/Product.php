@@ -4,7 +4,11 @@ namespace App\Entity;
 
 use App\Repository\ProductRepository;
 use Doctrine\ORM\Mapping as ORM;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
 
+#[Get]
+#[GetCollection]
 #[ORM\Entity(repositoryClass: ProductRepository::class)]
 class Product
 {
