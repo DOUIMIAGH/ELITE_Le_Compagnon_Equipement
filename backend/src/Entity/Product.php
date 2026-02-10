@@ -19,8 +19,14 @@ class Product
     #[ORM\Column(length: 255)]
     private ?string $descr = null;
 
+    #[ORM\Column(length: 255)]
+    private ?string $cat = null;
+
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $image = null;
+
+    #[ORM\Column(type: "float")]
+    private ?float $price = null;
 
 
     public function getId(): ?int
@@ -58,6 +64,28 @@ class Product
     public function setImage(?string $image): static
     {
         $this->image = $image;
+        return $this;
+    }
+
+    public function getCat(): ?string
+    {
+        return $this->cat;
+    }
+
+    public function setCat(?string $cat): static
+    {
+        $this->cat = $cat;
+        return $this;
+    }
+
+    public function getPrice(): ?float
+    {
+        return $this->price;
+    }
+
+    public function setPrice(float $price): static
+    {
+        $this->price = $price;
         return $this;
     }
 }
