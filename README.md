@@ -1,93 +1,110 @@
-# ELITE_Le_Compagnon_Equipement
+![Pipeline Status](https://gitlab.dpt-info.univ-littoral.fr/rial.mohamed/elite_le_compagnon_equipement/badges/main/pipeline.svg)
 
+![Coverage](https://sonarcloud.io/api/project_badges/measure?project=ulco_elite-le-compagnon-equipement&metric=coverage)
+![Bugs](https://sonarcloud.io/api/project_badges/measure?project=ulco_elite-le-compagnon-equipement&metric=bugs)
+![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=ulco_elite-le-compagnon-equipement&metric=code_smells)
 
+# Group:
 
-## Getting started
+* Mohamed RIAL
+* Baptiste COLLESSON
+* Rafi Oussama
+* Farah Touma
+* Douimia abdelmoughit
+* Meryem Ziyani 
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+# ELITE: Le compagnon equipement
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+A professional equipment management platform featuring a robust PHP backend and a high-performance reactive frontend. This project leverages the Symfony ecosystem to provide a seamless, secure, and containerized experience for managing equipment assets.
 
-## Add your files
+## 🚀 Features
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+* ✨ **Reactive UI with Stimulus**: Utilizes Hotwired Stimulus and Turbo to deliver a fast, single-page application feel without the complexity of heavy JavaScript frameworks.
+* 🛡️ **Advanced CSRF Protection**: Implements a custom "double-submit" CSRF token strategy specifically optimized for Symfony and Turbo form submissions.
+* 🐳 **Docker-Ready**: Fully containerized architecture (Backend, Frontend, and Infrastructure) for consistent development and production environments.
+* 🛠️ **Developer Tooling**: Includes built-in CLI utilities and a structured Stimulus controller architecture for scalable frontend logic.
 
+## 📦 Installation
+
+### Prerequisites
+• Docker and Docker Compose
+
+### Setup
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd elite-le-compagnon-equipement
+   ```
+
+2. Start the infrastructure using Docker:
+   ```bash
+   docker-compose up -d
+   ```
+
+3. Install backend dependencies:
+   ```bash
+   docker-compose exec php composer install
+   ```
+
+## ⚙️ Configuration
+
+Environment variables should be managed in the `backend/.env` file. Key configurations include:
+
+```env
+
+# Database Configuration
+DATABASE_URL="mysql://mariadb:mariadb@mariadb:3306/mariadb"
+
+# Symfony Framework
+APP_ENV=dev
+APP_SECRET=your_secret_hash
 ```
-cd existing_repo
-git remote add origin https://gitlab.dpt-info.univ-littoral.fr/rial.mohamed/elite_le_compagnon_equipement.git
-git branch -M main
-git push -uf origin main
+
+## ⚡ Deployment
+
+The project provide a simple docker image, you need to connect it with your own database.
+Use the following command to deploy the project:
+
+```bash
+docker run -d \
+  -p 80:80 \
+  -e DATABASE_URL="<database_url>" \
+  gitlab.dpt-info.univ-littoral.fr:5050/rial.mohamed/elite_le_compagnon_equipement:latest
 ```
 
-## Integrate with your tools
+Or with compose:
 
-* [Set up project integrations](https://gitlab.dpt-info.univ-littoral.fr/rial.mohamed/elite_le_compagnon_equipement/-/settings/integrations)
+```yml
+services:
+  app:
+    image: gitlab.dpt-info.univ-littoral.fr:5050/rial.mohamed/elite_le_compagnon_equipement:latest
+    ports:
+      - "80:80"
+    environment:
+      DATABASE_URL: "<database_url>"
+```
 
-## Collaborate with your team
+## 🧪 End-to-End Tests 
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### Prerequisites
+   ```bash
+   Node.js ≥ 18
+   npm
+   ```
 
-## Test and Deploy
+• The backend and frontend must be running locally
 
-Use the built-in continuous integration in GitLab.
+### Setup
+From the root of the project, run the following commands:
+```bash
+npm install
+npx playwright install
+```
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### Launch tests :
+From the E2E directory:
+```bash
+npx playwright test
+```
 
-***
 
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
