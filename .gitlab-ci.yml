@@ -1,0 +1,65 @@
+stages:
+  - analysis
+  - build
+  - release
+
+sonarcloud:
+  stage: analysis
+  image: sonarsource/sonar-scanner-cli:latest
+  variables:
+    SONAR_HOST_URL: "https://sonarcloud.io"
+    GIT_DEPTH: "0"
+  script:
+    - sonar-scanner
+      -Dsonar.organization="$SONAR_ORGANIZATION"
+      -Dsonar.projectKey="$SONAR_PROJECT_KEY"
+      -Dsonar.token="$SONAR_TOKEN"
+      -Dsonar.sources="."
+      -Dsonar.exclusions="vendor/**,node_modules/**"
+  rules:
+  - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"'
+  - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+
+variables:
+  IMAGE_NAME: app
+  IMAGE_TAG: $CI_COMMIT_REF_SLUG
+  OUTPUT_DIR: docker_release
+
+build:
+  stage: build
+  image:
+    name: gcr.io/kaniko-project/executor:debug
+    entrypoint: [""]
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_COMMIT_BRANCH == "main"'
+  script:
+    - mkdir -p $OUTPUT_DIR
+    - mkdir -p /kaniko/.docker
+    - echo "{\"auths\":{\"$CI_REGISTRY\":{\"auth\":\"$(echo -n $CI_REGISTRY_USER:$CI_REGISTRY_PASSWORD | base64 -w0)\"}}}" > /kaniko/.docker/config.json
+    #- /kaniko/executor --dockerfile Dockerfile --context $CI_PROJECT_DIR --destination "$CI_REGISTRY_IMAGE:$IMAGE_TAG" --tarPath $OUTPUT_DIR/$IMAGE_NAME-$IMAGE_TAG.tar
+    - /kaniko/executor --dockerfile Dockerfile --context $CI_PROJECT_DIR --destination "$CI_REGISTRY_IMAGE:latest"
+    #- /kaniko/executor --dockerfile Dockerfile --context $CI_PROJECT_DIR --destination "$CI_REGISTRY_IMAGE:latest" --tarPath $OUTPUT_DIR/$IMAGE_NAME-latest.tar
+  artifacts:
+    paths:
+      - $OUTPUT_DIR
+    expire_in: 1 week
+
+release:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/cli:latest
+  rules:
+    - if: $CI_COMMIT_TAG
+  script:
+    - echo "Création de la release pour le tag $CI_COMMIT_TAG"
+  release:
+    name: "Release $CI_COMMIT_TAG"
+    tag_name: "$CI_COMMIT_TAG"
+    description: "Release créée automatiquement par CI"
+    ref: "$CI_COMMIT_SHA"
+    assets:
+      links:
+        - name: "Image Docker"
+          url: "$CI_REGISTRY_IMAGE:$CI_COMMIT_TAG"
+          link_type: "image"

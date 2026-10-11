@@ -1,0 +1,26 @@
+# Métadonnées macOS
+.DS_Store
+__MACOSX/
+._*
+
+# Dépendances et fichiers générés
+node_modules/
+vendor/
+.next/
+*.tsbuildinfo
+
+# Configuration et secrets locaux
+.env.local
+.env.local.php
+.env.*.local
+*.pem
+*.key
+
+# Résultats des tests
+coverage/
+test-results/
+playwright-report/
+blob-report/
+
+# Journaux
+*.log

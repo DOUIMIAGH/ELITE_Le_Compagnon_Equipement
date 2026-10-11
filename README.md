@@ -1,110 +1,172 @@
-![Pipeline Status](https://gitlab.dpt-info.univ-littoral.fr/rial.mohamed/elite_le_compagnon_equipement/badges/main/pipeline.svg)
+# ELITE — Le compagnon équipement
 
-![Coverage](https://sonarcloud.io/api/project_badges/measure?project=ulco_elite-le-compagnon-equipement&metric=coverage)
-![Bugs](https://sonarcloud.io/api/project_badges/measure?project=ulco_elite-le-compagnon-equipement&metric=bugs)
-![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=ulco_elite-le-compagnon-equipement&metric=code_smells)
+**Recherche et comparaison d’équipements sportifs**
 
-# Group:
+Présenté par [Abdelmoughit Douimia](https://github.com/DOUIMIAGH).
 
-* Mohamed RIAL
-* Baptiste COLLESSON
-* Rafi Oussama
-* Farah Touma
-* Douimia abdelmoughit
-* Meryem Ziyani 
+J’ai participé à la réalisation d’**ELITE**, une application web qui aide à rechercher des équipements sportifs selon le sport pratiqué et le budget, puis à comparer leurs caractéristiques.
 
-# ELITE: Le compagnon equipement
+Ce projet a été réalisé en **Master 1 Web & Science des Données à l’Université du Littoral Côte d’Opale (ULCO), en 2025–2026**, au sein d’une équipe de six étudiants. Ce dépôt en présente le code et l’architecture dans mon portfolio.
 
-A professional equipment management platform featuring a robust PHP backend and a high-performance reactive frontend. This project leverages the Symfony ecosystem to provide a seamless, secure, and containerized experience for managing equipment assets.
+## Fonctionnalités
 
-## 🚀 Features
+- **Recherche par sport** : sélection d’une catégorie et récupération des produits via une API.
+- **Filtrage par budget** : réglage d’une fourchette de prix, puis filtrage côté interface.
+- **Fiches produits** : image, prix, stock et consultation des avis.
+- **Comparaison** : sélection d’au moins deux équipements et affichage côte à côte de leur description, catégorie, prix, stock et note.
+- **Interface adaptative** : composants React et mise en page avec Tailwind CSS.
+- **Données de démonstration** : catalogue et avis générés avec les fixtures Doctrine.
 
-* ✨ **Reactive UI with Stimulus**: Utilizes Hotwired Stimulus and Turbo to deliver a fast, single-page application feel without the complexity of heavy JavaScript frameworks.
-* 🛡️ **Advanced CSRF Protection**: Implements a custom "double-submit" CSRF token strategy specifically optimized for Symfony and Turbo form submissions.
-* 🐳 **Docker-Ready**: Fully containerized architecture (Backend, Frontend, and Infrastructure) for consistent development and production environments.
-* 🛠️ **Developer Tooling**: Includes built-in CLI utilities and a structured Stimulus controller architecture for scalable frontend logic.
+Le formulaire comprend aussi le niveau et la fréquence de pratique. Dans cette version, la sélection des produits utilise le sport et la fourchette de prix.
 
-## 📦 Installation
+## Technologies
 
-### Prerequisites
-• Docker and Docker Compose
+| Partie | Technologies présentes dans le projet |
+| --- | --- |
+| Interface | Next.js 16.1.6, React 19.2.3, TypeScript, Tailwind CSS 4 |
+| API | PHP ≥ 8.2, Symfony 7.4, API Platform 4.2 |
+| Données | Doctrine ORM, MariaDB 10.3 dans Docker Compose |
+| Environnement local | Docker Compose, Nginx, Adminer |
+| Tests | PHPUnit 11.5 et Playwright |
+| Configuration CI d’origine | GitLab CI, SonarCloud, construction d’image Docker |
 
-### Setup
-1. Clone the repository:
-   ```bash
-   git clone <repository-url>
-   cd elite-le-compagnon-equipement
-   ```
+La configuration GitLab d’origine est conservée dans `.gitlab-ci.yml`.
 
-2. Start the infrastructure using Docker:
-   ```bash
-   docker-compose up -d
-   ```
+## Organisation du dépôt
 
-3. Install backend dependencies:
-   ```bash
-   docker-compose exec php composer install
-   ```
+| Chemin | Rôle |
+| --- | --- |
+| `front/` | Application Next.js et composants du formulaire, des produits et de la comparaison |
+| `backend/src/Entity/` | Modèles `Product` et `Review` exposés par API Platform |
+| `backend/src/DataFixtures/` | Catalogue et avis de démonstration |
+| `backend/migrations/` | Migrations historiques du projet universitaire |
+| `backend/tests/` | Test de l’API produits |
+| `E2E/` | Scénarios Playwright : accueil, recherche et comparaison |
+| `docker/` | Configuration PHP, Nginx et Adminer |
+| `docker-compose.yml` | Services de développement |
 
-## ⚙️ Configuration
+L’interface appelle l’API Symfony ; Doctrine assure la persistance des produits et des avis dans MariaDB. Nginx transmet les requêtes vers l’interface et le backend.
 
-Environment variables should be managed in the `backend/.env` file. Key configurations include:
+## Démarrage local avec Docker
 
-```env
+### Prérequis
 
-# Database Configuration
-DATABASE_URL="mysql://mariadb:mariadb@mariadb:3306/mariadb"
+- Docker et Docker Compose.
+- Pour exécuter le frontend ou Playwright hors Docker : Node.js **≥ 20.9** et npm. Le conteneur du projet utilise Node.js 24.
 
-# Symfony Framework
-APP_ENV=dev
-APP_SECRET=your_secret_hash
-```
-
-## ⚡ Deployment
-
-The project provide a simple docker image, you need to connect it with your own database.
-Use the following command to deploy the project:
+Cloner le projet :
 
 ```bash
-docker run -d \
-  -p 80:80 \
-  -e DATABASE_URL="<database_url>" \
-  gitlab.dpt-info.univ-littoral.fr:5050/rial.mohamed/elite_le_compagnon_equipement:latest
+git clone https://github.com/DOUIMIAGH/ELITE_Le_Compagnon_Equipement.git
 ```
 
-Or with compose:
-
-```yml
-services:
-  app:
-    image: gitlab.dpt-info.univ-littoral.fr:5050/rial.mohamed/elite_le_compagnon_equipement:latest
-    ports:
-      - "80:80"
-    environment:
-      DATABASE_URL: "<database_url>"
-```
-
-## 🧪 End-to-End Tests 
-
-### Prerequisites
-   ```bash
-   Node.js ≥ 18
-   npm
-   ```
-
-• The backend and frontend must be running locally
-
-### Setup
-From the root of the project, run the following commands:
 ```bash
-npm install
-npx playwright install
+cd ELITE_Le_Compagnon_Equipement
 ```
 
-### Launch tests :
-From the E2E directory:
+Puis, depuis la racine du projet :
+
+**1. Démarrer la base et le backend.**
+
 ```bash
-npx playwright test
+docker compose up -d --build mariadb php
 ```
 
+**2. Installer les dépendances PHP.**
 
+```bash
+docker compose exec -w /var/www/html php composer install
+```
+
+**3. Générer une configuration locale avec un secret propre à cette installation.**
+
+Sur une nouvelle installation, cette commande crée `backend/.env.local`. Si ce fichier existe déjà, conserve son contenu et définis-y `APP_SECRET` sans le remplacer.
+
+```bash
+docker compose exec -w /var/www/html php php -r 'file_put_contents(".env.local", "APP_SECRET=".bin2hex(random_bytes(32)).PHP_EOL);'
+```
+
+La connexion à la base MariaDB du conteneur est déjà définie dans `backend/.env`. Les réglages personnels peuvent être placés dans `backend/.env.local`, qui est ignoré par Git.
+
+**4. Initialiser une base de démonstration vide.**
+
+Les migrations historiques contiennent des opérations redondantes. Pour une nouvelle base locale, créer directement le schéma à partir des entités :
+
+```bash
+docker compose exec -w /var/www/html php php bin/console doctrine:schema:create
+```
+
+Charger ensuite le catalogue sans purger la base :
+
+```bash
+docker compose exec -w /var/www/html php php bin/console doctrine:fixtures:load --append --no-interaction
+```
+
+Ces deux commandes concernent une base locale vide et sont à exécuter une seule fois. Répéter le chargement avec `--append` ajouterait des doublons.
+
+**5. Démarrer l’interface et le proxy.**
+
+```bash
+docker compose up -d node nginx adminer
+```
+
+| Service | Adresse locale |
+| --- | --- |
+| Application | <http://127.0.0.1> |
+| Frontend direct | <http://127.0.0.1:3000> |
+| API produits | <http://127.0.0.1/api/products> |
+| API Symfony directe | <http://127.0.0.1:8000/api> |
+| Adminer | <http://127.0.0.1:8181> |
+
+## Tests présents dans le dépôt
+
+Le dossier `E2E/` contient trois scénarios Playwright portant sur l’accueil, la recherche par sport et la comparaison de produits. L’application doit être démarrée avant leur exécution.
+
+```bash
+cd E2E
+```
+
+```bash
+npm ci
+```
+
+```bash
+npx playwright install chromium
+```
+
+```bash
+BASE_URL=http://127.0.0.1 npx playwright test --browser=chromium
+```
+
+Depuis la racine du dépôt, le test PHPUnit peut être lancé avec :
+
+```bash
+docker compose exec -w /var/www/html php php bin/phpunit
+```
+
+Les tests de l’API nécessitent une base de test et des données cohérentes avec les assertions.
+
+## Évolutions prévues
+
+ELITE est un prototype universitaire. Les prochaines évolutions concernent :
+
+- Harmoniser les données produits et avis entre l’API et l’interface.
+- Externaliser les adresses de l’API actuellement écrites avec `localhost` et `127.0.0.1`.
+- Regrouper les migrations historiques redondantes en une procédure reproductible.
+- Compléter les images absentes de certaines fixtures et réaligner les tests avec le catalogue.
+- Exploiter le niveau et la fréquence de pratique dans la sélection des équipements.
+
+## Contexte et crédits
+
+**Projet présenté dans le portfolio d’Abdelmoughit Douimia.**
+
+Le développement initial a été réalisé collectivement en M1 à l’ULCO, avec :
+
+- Mohamed RIAL
+- Baptiste COLLESSON
+- Rafi Oussama
+- Farah Touma
+- Abdelmoughit Douimia
+- Meryem Ziyani
+
+Les fonctionnalités décrites représentent le résultat du travail de l’équipe.
